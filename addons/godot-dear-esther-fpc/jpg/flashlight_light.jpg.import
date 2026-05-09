@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cx3y4iu25niyi"
-path="res://.godot/imported/flashlight_light.jpg-eecde75102e347265356b9ba3482c039.ctex"
+path="res://.godot/imported/flashlight_light.jpg-40854207838d47a5700c3ea6a55b2bcb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://addons/dear-esther-fpc-godot/jpg/flashlight_light.jpg"
-dest_files=["res://.godot/imported/flashlight_light.jpg-eecde75102e347265356b9ba3482c039.ctex"]
+source_file="res://addons/godot-dear-esther-fpc/jpg/flashlight_light.jpg"
+dest_files=["res://.godot/imported/flashlight_light.jpg-40854207838d47a5700c3ea6a55b2bcb.ctex"]
 
 [params]
 

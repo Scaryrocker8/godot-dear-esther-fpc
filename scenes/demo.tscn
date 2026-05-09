@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cvwabrmvwvxpi"]
 
 [ext_resource type="Texture2D" uid="uid://dtv474ia3i6wb" path="res://assets/texture_07.png" id="1_ba4lm"]
-[ext_resource type="PackedScene" uid="uid://46sbjju2oq5u" path="res://addons/dear-esther-fpc-godot/player.tscn" id="1_tqfh0"]
+[ext_resource type="PackedScene" uid="uid://46sbjju2oq5u" path="res://addons/godot-dear-esther-fpc/player.tscn" id="1_tqfh0"]
 
 [sub_resource type="Environment" id="Environment_ba4lm"]
 tonemap_mode = 4

@@ -3,12 +3,12 @@
 importer="font_data_dynamic"
 type="FontFile"
 uid="uid://dgrf3jfiy6vfs"
-path="res://.godot/imported/eb-garamond.12-italic.ttf-0b5ec931cd2b655b5368bc77ab77b9c2.fontdata"
+path="res://.godot/imported/eb-garamond.12-italic.ttf-c6eec34cb60233529461eb01b03afe30.fontdata"
 
 [deps]
 
-source_file="res://addons/dear-esther-fpc-godot/fonts/eb-garamond.12-italic.ttf"
-dest_files=["res://.godot/imported/eb-garamond.12-italic.ttf-0b5ec931cd2b655b5368bc77ab77b9c2.fontdata"]
+source_file="res://addons/godot-dear-esther-fpc/fonts/eb-garamond.12-italic.ttf"
+dest_files=["res://.godot/imported/eb-garamond.12-italic.ttf-c6eec34cb60233529461eb01b03afe30.fontdata"]
 
 [params]
 

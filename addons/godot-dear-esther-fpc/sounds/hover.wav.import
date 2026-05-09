@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://bu3ninbxmkhvv"
-path="res://.godot/imported/hover.wav-01d012d6f1c65c1b76afc578e83f9ecc.sample"
+path="res://.godot/imported/hover.wav-8b8d0041fedf57f6713399d9ce8fa89a.sample"
 
 [deps]
 
-source_file="res://addons/dear-esther-fpc-godot/sounds/hover.wav"
-dest_files=["res://.godot/imported/hover.wav-01d012d6f1c65c1b76afc578e83f9ecc.sample"]
+source_file="res://addons/godot-dear-esther-fpc/sounds/hover.wav"
+dest_files=["res://.godot/imported/hover.wav-8b8d0041fedf57f6713399d9ce8fa89a.sample"]
 
 [params]
 

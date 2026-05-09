@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://c33t4s5qcmpu2"
-path="res://.godot/imported/flashlight.wav-6406751b5465e0c6f7a8750e1b8ac5e8.sample"
+path="res://.godot/imported/flashlight.wav-1094e2b29a7be5bb315010496e825fda.sample"
 
 [deps]
 
-source_file="res://addons/dear-esther-fpc-godot/sounds/flashlight.wav"
-dest_files=["res://.godot/imported/flashlight.wav-6406751b5465e0c6f7a8750e1b8ac5e8.sample"]
+source_file="res://addons/godot-dear-esther-fpc/sounds/flashlight.wav"
+dest_files=["res://.godot/imported/flashlight.wav-1094e2b29a7be5bb315010496e825fda.sample"]
 
 [params]
 
