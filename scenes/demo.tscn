@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://cvwabrmvwvxpi"]
+
+[ext_resource type="Texture2D" uid="uid://dtv474ia3i6wb" path="res://assets/texture_07.png" id="1_ba4lm"]
+[ext_resource type="PackedScene" uid="uid://46sbjju2oq5u" path="res://addons/dear-esther-fpc/player.tscn" id="1_tqfh0"]
+
+[sub_resource type="Environment" id="Environment_ba4lm"]
+tonemap_mode = 4
+tonemap_exposure = 2.0
+tonemap_agx_contrast = 1.5
+ssao_enabled = true
+ssil_enabled = true
+sdfgi_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tqfh0"]
+albedo_texture = ExtResource("1_ba4lm")
+uv1_scale = Vector3(5, 5, 5)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_7cn4i"]
+material = SubResource("StandardMaterial3D_tqfh0")
+size = Vector2(25, 25)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_7cn4i"]
+points = PackedVector3Array(-12.5, 0, -12.5, -12.5, 0, 12.5, 12.5, 0, -12.5, 12.5, 0, 12.5)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ba4lm"]
+top_radius = 1.0
+bottom_radius = 1.0
+height = 4.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_ba4lm"]
+size = Vector3(1, 10, 10)
+
+[node name="Demo" type="Node3D" unique_id=1176150227]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1527478589]
+environment = SubResource("Environment_ba4lm")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1299836]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Floor" type="MeshInstance3D" parent="." unique_id=1094541488]
+mesh = SubResource("PlaneMesh_7cn4i")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Floor" unique_id=149239096]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor/StaticBody3D" unique_id=369570043]
+shape = SubResource("ConvexPolygonShape3D_7cn4i")
+
+[node name="Cylinder" type="MeshInstance3D" parent="." unique_id=1325026378]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 2, -4)
+mesh = SubResource("CylinderMesh_ba4lm")
+
+[node name="Wall" type="MeshInstance3D" parent="." unique_id=1607849245]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 5, 8)
+mesh = SubResource("BoxMesh_ba4lm")
+
+[node name="Player" parent="." unique_id=1543840283 instance=ExtResource("1_tqfh0")]

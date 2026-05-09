@@ -1,0 +1,149 @@
+[gd_scene format=3 uid="uid://46sbjju2oq5u"]
+
+[ext_resource type="Script" uid="uid://cfyhrmx44q8dg" path="res://addons/dear-esther-fpc/scripts/player.gd" id="1_2f8j2"]
+[ext_resource type="AudioStream" uid="uid://5faf0pxi5lih" path="res://addons/dear-esther-fpc/sounds/footstep0.wav" id="2_pao22"]
+[ext_resource type="AudioStream" uid="uid://bdameyfww3pmp" path="res://addons/dear-esther-fpc/sounds/footstep1.wav" id="3_iww72"]
+[ext_resource type="AudioStream" uid="uid://cdosxdjrvjnjo" path="res://addons/dear-esther-fpc/sounds/footstep2.wav" id="4_rnjp6"]
+[ext_resource type="AudioStream" uid="uid://7hvsxl1f36b6" path="res://addons/dear-esther-fpc/sounds/footstep3.wav" id="5_usj03"]
+[ext_resource type="AudioStream" uid="uid://d2uen52yelkpc" path="res://addons/dear-esther-fpc/sounds/footstep4.wav" id="6_6tudc"]
+[ext_resource type="Texture2D" uid="uid://cx3y4iu25niyi" path="res://addons/dear-esther-fpc/jpg/flashlight_light.jpg" id="7_asclj"]
+[ext_resource type="FontFile" uid="uid://dgrf3jfiy6vfs" path="res://addons/dear-esther-fpc/fonts/eb-garamond.12-italic.ttf" id="7_iww72"]
+[ext_resource type="Script" uid="uid://dsc28uytj2ioe" path="res://addons/dear-esther-fpc/scripts/pause.gd" id="7_usj03"]
+[ext_resource type="AudioStream" uid="uid://bu3ninbxmkhvv" path="res://addons/dear-esther-fpc/sounds/hover.wav" id="8_gkjra"]
+[ext_resource type="FontFile" uid="uid://dqekrlk3qff2w" path="res://addons/dear-esther-fpc/fonts/eb-garamond.12-regular.ttf" id="8_rnjp6"]
+[ext_resource type="Shader" uid="uid://bs2hq5dikov6k" path="res://addons/dear-esther-fpc/shaders/light_shaft.gdshader" id="9_m6ybg"]
+[ext_resource type="AudioStream" uid="uid://dj3qbr578celd" path="res://addons/dear-esther-fpc/sounds/select.wav" id="9_mp1xb"]
+[ext_resource type="AudioStream" uid="uid://c33t4s5qcmpu2" path="res://addons/dear-esther-fpc/sounds/flashlight.wav" id="10_s56oj"]
+[ext_resource type="Script" uid="uid://djrplldg4f24c" path="res://addons/dear-esther-fpc/scripts/flashlight.gd" id="12_mp1xb"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3rsb5"]
+radius = 0.3
+height = 1.8
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_s56oj"]
+render_priority = 0
+shader = ExtResource("9_m6ybg")
+shader_parameter/base_color = Color(1, 0.95, 0.85, 0.5)
+shader_parameter/falloff_power = 8.0
+shader_parameter/facing_boost = 1.5
+shader_parameter/facing_power = 4.0
+shader_parameter/boost_along_y = 1.0
+shader_parameter/feather_sharpness = 4.0
+shader_parameter/feather_intensity = 1.0
+shader_parameter/near_fade_start = 0.01
+shader_parameter/near_fade_end = 1.0
+shader_parameter/far_fade_start = 25.0
+shader_parameter/far_fade_end = 80.0
+shader_parameter/max_brightness = 10.0
+shader_parameter/depth_feather_enabled = true
+shader_parameter/depth_fade_distance = 0.5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4k1ny"]
+material = SubResource("ShaderMaterial_s56oj")
+
+[sub_resource type="LabelSettings" id="LabelSettings_rnjp6"]
+font = ExtResource("7_iww72")
+font_size = 128
+font_color = Color(0.78352344, 0.7835234, 0.7835234, 1)
+
+[node name="Player" type="CharacterBody3D" unique_id=1543840283 node_paths=PackedStringArray("footsteps_player")]
+process_mode = 1
+script = ExtResource("1_2f8j2")
+footsteps_player = NodePath("Footsteps")
+footstep_sounds = Array[AudioStreamWAV]([ExtResource("2_pao22"), ExtResource("3_iww72"), ExtResource("4_rnjp6"), ExtResource("5_usj03"), ExtResource("6_6tudc")])
+
+[node name="CShape" type="CollisionShape3D" parent="." unique_id=454126229]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_3rsb5")
+debug_color = Color(0.141176, 0.427451, 0.92549, 0.784314)
+
+[node name="Camera" type="Camera3D" parent="." unique_id=1327400402]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 0)
+
+[node name="Flashlight" type="SpotLight3D" parent="Camera" unique_id=188680769 node_paths=PackedStringArray("flashlight_sound")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.70000005, 0)
+light_color = Color(1, 0.9490196, 0.8509804, 1)
+light_projector = ExtResource("7_asclj")
+shadow_enabled = true
+spot_angle = 40.0
+script = ExtResource("12_mp1xb")
+flashlight_sound = NodePath("FlashlightSound")
+
+[node name="LightCone" type="MeshInstance3D" parent="Camera/Flashlight" unique_id=107008920]
+transform = Transform3D(0.9659258, 0.22414386, -0.12940954, 0, -0.50000006, -0.8660254, -0.25881904, 0.83651626, -0.48296297, 0.7, 0, -2)
+mesh = SubResource("CylinderMesh_4k1ny")
+
+[node name="FlashlightSound" type="AudioStreamPlayer" parent="Camera/Flashlight" unique_id=729782198]
+stream = ExtResource("10_s56oj")
+
+[node name="Pause" type="Control" parent="." unique_id=191061183 node_paths=PackedStringArray("pause_control", "title", "pause_player")]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("7_usj03")
+pause_control = NodePath(".")
+title = NodePath("MarginContainer/VBoxContainer/Title")
+pause_player = NodePath("PausePlayer")
+pause_sounds = Array[AudioStreamWAV]([ExtResource("8_gkjra"), ExtResource("9_mp1xb")])
+
+[node name="Background" type="ColorRect" parent="Pause" unique_id=779861868]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0.23529412)
+
+[node name="MarginContainer" type="MarginContainer" parent="Pause" unique_id=1501426370]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 100.0
+offset_top = -157.5
+offset_right = 768.0
+offset_bottom = 157.5
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Pause/MarginContainer" unique_id=1757699005]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Title" type="Label" parent="Pause/MarginContainer/VBoxContainer" unique_id=843059728]
+layout_mode = 2
+text = "[Title]"
+label_settings = SubResource("LabelSettings_rnjp6")
+
+[node name="ResumeGame" type="Button" parent="Pause/MarginContainer/VBoxContainer" unique_id=1721763587]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("8_rnjp6")
+theme_override_font_sizes/font_size = 64
+text = "Resume Game"
+flat = true
+alignment = 0
+
+[node name="Quit" type="Button" parent="Pause/MarginContainer/VBoxContainer" unique_id=714864213]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("8_rnjp6")
+theme_override_font_sizes/font_size = 64
+text = "Quit"
+flat = true
+alignment = 0
+
+[node name="PausePlayer" type="AudioStreamPlayer" parent="Pause" unique_id=562517435]
+
+[node name="Footsteps" type="AudioStreamPlayer" parent="." unique_id=1515592391]
+
+[connection signal="mouse_entered" from="Pause/MarginContainer/VBoxContainer/ResumeGame" to="Pause" method="_on_mouse_entered"]
+[connection signal="pressed" from="Pause/MarginContainer/VBoxContainer/ResumeGame" to="Pause" method="_on_resume_game_pressed"]
+[connection signal="pressed" from="Pause/MarginContainer/VBoxContainer/ResumeGame" to="Pause" method="_on_pressed"]
+[connection signal="mouse_entered" from="Pause/MarginContainer/VBoxContainer/Quit" to="Pause" method="_on_mouse_entered"]
+[connection signal="pressed" from="Pause/MarginContainer/VBoxContainer/Quit" to="Pause" method="_on_quit_pressed"]
+[connection signal="pressed" from="Pause/MarginContainer/VBoxContainer/Quit" to="Pause" method="_on_pressed"]
