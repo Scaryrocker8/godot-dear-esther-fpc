@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://bdameyfww3pmp"
-path="res://.godot/imported/footstep1.wav-f58bb611d5477597bade9cc226f4e100.sample"
+path="res://.godot/imported/footstep1.wav-fc6ff1b2ae50edf6081253abd891d03c.sample"
 
 [deps]
 
-source_file="res://addons/dear-esther-fpc/sounds/footstep1.wav"
-dest_files=["res://.godot/imported/footstep1.wav-f58bb611d5477597bade9cc226f4e100.sample"]
+source_file="res://addons/dear-esther-fpc-godot/sounds/footstep1.wav"
+dest_files=["res://.godot/imported/footstep1.wav-fc6ff1b2ae50edf6081253abd891d03c.sample"]
 
 [params]
 
