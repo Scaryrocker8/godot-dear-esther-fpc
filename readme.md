@@ -26,6 +26,4 @@ This is a remake of a first person controller inspired by the game/mod Dear Esth
 
 - **Plugin** that when activated automatically maps all inputs for you!
 
-![preview](preview2.png)
-
 Created by Jonnie Gieringer

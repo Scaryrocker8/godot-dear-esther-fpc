@@ -13,7 +13,7 @@ config_version=5
 config/name="Godot Dear Esther FPC Demo"
 config/description="A demo project for my Dear Esther inspired FPS controller!"
 run/main_scene="uid://cvwabrmvwvxpi"
-config/features=PackedStringArray("4.6", "Forward Plus")
+config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
 [display]
